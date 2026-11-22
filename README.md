@@ -21,10 +21,10 @@ Open `index.html` in a browser.
 Copy the folder contents to any static host (web root). No server configuration is needed. Remove `_preview/` if not wanted.
 
 ## Tokens and TODOs
-- Name and domain: the pages currently use the working name `Kapablo` and the domain `kapablo.ch` (registration in progress on 22 November 2026). Both appear as plain text (also in every `<title>` and in `kontakt@kapablo.ch`), so a different name or domain is a plain search and replace over all HTML files.
+- Name and domain: the pages currently use the working name `Kapablo` and the domain `kapablo.ch` (registered at hosttech on 22 November 2026). Both appear as plain text (also in every `<title>` and in `kontakt@kapablo.ch`), so a different name or domain is a plain search and replace over all HTML files.
 - `<!-- TODO: postal address -->` in `de/kontakt.html`, `fr/contact.html` (no street address published).
 - Server logs: TODO comment and placeholder sentence in the privacy section of both contact pages; depends on the host.
-- hreflang URLs are relative so the site works offline; make them absolute once the domain is registered (TODO comment in each `<head>`).
+- hreflang URLs in each `<head>` are absolute (`https://kapablo.ch/...`); update them if the domain changes.
 - Bylaws PDFs `dokumente/statuten-de.pdf`, `dokumente/statuts-fr.pdf` are the **draft** bylaws of 22 November 2026. Replace them with the adopted version after the founding assembly (`bash tools/build-pdfs.sh` from the project root copies fresh PDFs here).
 - Status banner: one `<p class="status">` per page, marked with a comment. After the founding assembly edit or delete it (the rest of the copy does not mention the founding).
 - News slot: section `#aktuelles` / `#actualites` on the home pages, currently "no news yet".
