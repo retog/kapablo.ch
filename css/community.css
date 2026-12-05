@@ -18,6 +18,9 @@ ss-moderation[hidden], ss-join[hidden], ss-signup[hidden] { display: none; }
 [data-ss-part="cancel"],
 [data-ss-part="sign-out"],
 [data-ss-part="more"],
+.ss-dialog-more,
+.ss-dialog-forget,
+.ss-forget-confirm .ss-button + .ss-button,
 .link-button { background: transparent; color: var(--accent); }
 
 .ss-input {
