@@ -72,6 +72,12 @@ const T = {
     "Node unreachable": "Server nicht erreichbar",
     "Nothing yet": "Noch nichts",
     "bunker://… or name@domain": "bunker://… oder name@domain",
+    "Sign in / Sign up": "Anmelden/Registrieren",
+    "Already using Nostr?": "Du verwendest bereits Nostr?",
+    "Sign in with Nostr": "Mit Nostr anmelden",
+    "What this means, and other ways": "Was das bedeutet und welche Alternativen es gibt",
+    "It is lost if you clear this browser's data, and the site's scripts can read it. Prefer a Nostr extension or a signer app? Choose \"Sign in with Nostr\" above.": "Er geht verloren, wenn du die Daten des Browsers löschst, und die Skripte dieser Website können ihn lesen. Lieber eine Nostr-Erweiterung oder eine Signier-App? Wähle oben «Mit Nostr anmelden».",
+    "Sign up": "Registrieren",
     "Continue as ": "Weiter als ",
     "Your key is kept in this browser.": "Dein Schlüssel ist in diesem Browser gespeichert.",
     "Continue": "Weiter",
@@ -84,8 +90,6 @@ const T = {
     "No key is kept in this browser": "In diesem Browser ist kein Schlüssel gespeichert",
     "Your name (optional)": "Dein Name (freiwillig)",
     "A key is created for you and kept in this browser: you stay signed in on this device until you sign out.": "Dein Browser erhält einen Schlüssel und speichert ihn: Du bleibst auf diesem Gerät angemeldet, bis du dich abmeldest.",
-    "Sign up": "Eintragen",
-    "Sign in again": "Wieder anmelden",
     "The message is longer than 500 characters.": "Die Nachricht ist länger als 500 Zeichen.",
   },
   fr: {
@@ -155,6 +159,12 @@ const T = {
     "Node unreachable": "Serveur inaccessible",
     "Nothing yet": "Rien pour l’instant",
     "bunker://… or name@domain": "bunker://… ou nom@domaine",
+    "Sign in / Sign up": "Connexion/Inscription",
+    "Already using Nostr?": "Tu utilises déjà Nostr ?",
+    "Sign in with Nostr": "Se connecter avec Nostr",
+    "What this means, and other ways": "Ce que cela signifie et quelles sont les alternatives",
+    "It is lost if you clear this browser's data, and the site's scripts can read it. Prefer a Nostr extension or a signer app? Choose \"Sign in with Nostr\" above.": "Elle est perdue si tu effaces les données du navigateur, et les scripts de ce site peuvent la lire. Tu préfères une extension Nostr ou une application de signature ? Choisis « Se connecter avec Nostr » ci-dessus.",
+    "Sign up": "M’inscrire",
     "Continue as ": "Continuer en tant que ",
     "?": " ?",
     "Your key is kept in this browser.": "Ta clé est enregistrée dans ce navigateur.",
@@ -168,8 +178,6 @@ const T = {
     "No key is kept in this browser": "Aucune clé n’est enregistrée dans ce navigateur",
     "Your name (optional)": "Ton nom (facultatif)",
     "A key is created for you and kept in this browser: you stay signed in on this device until you sign out.": "Ton navigateur reçoit une clé et l’enregistre : ta connexion reste active sur cet appareil jusqu’à ce que tu te déconnectes.",
-    "Sign up": "M’inscrire",
-    "Sign in again": "Me reconnecter",
     "The message is longer than 500 characters.": "Le message dépasse 500 caractères.",
   },
 };
@@ -197,7 +205,7 @@ function walk(root) {
   if (root.nodeType === Node.TEXT_NODE) return translateText(root);
   if (root.nodeType !== Node.ELEMENT_NODE) return;
   // Only what the library renders: its elements and its dialog.
-  const scoped = root.closest?.("[data-ss-state], .ss-dialog, ss-login, ss-compose, ss-comments, ss-join, ss-signup, ss-relays, ss-moderation, ss-members, ss-feed");
+  const scoped = root.closest?.("[data-ss-state], .ss-dialog, ss-login, ss-compose, ss-comments, ss-join, ss-relays, ss-moderation, ss-members, ss-feed");
   if (!scoped && !root.querySelector?.("[data-ss-state], .ss-dialog")) return;
   translateElement(root);
   const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);

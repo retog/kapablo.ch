@@ -23,7 +23,7 @@
 <a class="wordmark" href="index.html">Kapablo</a>
 <div class="bar-end">
 <nav class="lang" aria-label="Sprache"><a href="../fr/echanger.html" lang="fr-CH" hreflang="fr-CH">Français</a></nav>
-<ss-login class="header-login"></ss-login>
+<ss-login class="header-login" key-help="schluessel.html"></ss-login>
 </div>
 </div>
 <nav class="nav" aria-label="Hauptmenü">
@@ -43,25 +43,14 @@
 <h1 id="h1">Mitreden</h1>
 <p class="lead">Hier tauschen wir uns aus: Fragen, Erfahrungen und Wissen rund um Technologie für Menschen mit unterschiedlichen Fähigkeiten. Du nutzt Technologie auf eine Weise, die anderen helfen könnte? Oder du möchtest erzählen, was bei dir funktioniert und was nicht? Dann bist du hier richtig.</p>
 
-<section class="section signup-section" aria-labelledby="dabei">
-<h2 id="dabei">Dabei sein</h2>
-<p>Zum Mitlesen brauchst du kein Konto. Zum Schreiben trägst du dich hier ein: Beide Felder sind freiwillig, die Moderation schaltet dich danach frei. Mitglied des Vereins musst du dafür nicht sein.</p>
-<p class="nostr-question">Du verwendest bereits Nostr? <ss-login class="inline-login"><button type="button" class="ss-button link-button" data-ss-part="sign-in">Mit deiner Nostr-Identität anmelden</button></ss-login></p>
-<ss-signup>
-<label class="ss-field">Dein Name (freiwillig)
-<input type="text" class="ss-input" data-ss-part="name" maxlength="100" autocomplete="nickname">
-</label>
-<label class="ss-field">Ein paar Worte an die Moderation (freiwillig)
-<textarea class="ss-input" data-ss-part="message" maxlength="500" rows="3"></textarea>
-</label>
-<p class="ss-hint" data-ss-part="note">Dein Browser erhält dabei einen Schlüssel, mit dem du hier angemeldet bleibst, bis du dich abmeldest. Er ist nur in diesem Browser gespeichert. <a href="#schluessel">Was das bedeutet und welche Alternativen es gibt</a></p>
-<button type="button" class="ss-button" data-ss-part="submit">Eintragen</button>
-<button type="button" class="ss-button" data-ss-part="resume">Wieder anmelden</button>
-<button type="button" class="ss-button link-button" data-ss-part="more">Andere Arten, dich anzumelden</button>
-<button type="button" class="ss-button" data-ss-part="sign-in">Zum Freischalten anmelden</button>
+<div class="section signup-section">
+<p class="signin-hint">Zum Mitlesen brauchst du kein Konto. Zum Schreiben melde dich oben an oder registriere dich. Mitglied des Vereins musst du dafür nicht sein.</p>
+<ss-join>
 <p class="ss-status" data-ss-part="status" role="status"></p>
-</ss-signup>
-</section>
+<textarea class="ss-input" data-ss-part="message" maxlength="500" rows="3" aria-label="Nachricht an die Moderation" placeholder="Ein paar Worte an die Moderation (freiwillig)"></textarea>
+<button type="button" class="ss-button" data-ss-part="submit">Freischaltung anfragen</button>
+</ss-join>
+</div>
 
 <section class="section" aria-labelledby="forum">
 <h2 id="forum">Beiträge</h2>
@@ -102,18 +91,6 @@ SELECT ?url (SAMPLE(?n) AS ?name) (SAMPLE(?pic) AS ?picture) (COUNT(DISTINCT ?c)
 <ss-moderation class="section">
 <h2>Moderation</h2>
 </ss-moderation>
-
-<section class="section" aria-labelledby="schluessel">
-<h2 id="schluessel">Dein Schlüssel im Browser</h2>
-<p>Diese Seite verwendet <a href="https://nostr.com">Nostr</a>, ein offenes Protokoll. Deine Identität ist ein Schlüssel, nicht ein Konto bei uns. Wenn du dich oben einträgst, erstellt dein Browser diesen Schlüssel und speichert ihn bei sich. Das ist bequem, hat aber Folgen:</p>
-<ul>
-<li>Der Schlüssel liegt nur in diesem Browser auf diesem Gerät. Auf einem anderen Gerät bist du damit nicht angemeldet.</li>
-<li>Wenn du die Daten des Browsers für diese Website löschst, ist der Schlüssel weg. Mit ihm geht auch deine Identität hier verloren, und wir können sie nicht wiederherstellen.</li>
-<li>Abmelden löscht den Schlüssel nicht. Beim nächsten Anmelden fragt dich die Seite, ob du mit dieser Identität weitermachen willst. Dort kannst du den Schlüssel auch bewusst vergessen lassen.</li>
-<li>Die Skripte dieser Website können den Schlüssel lesen. Wir laden nur eigene Skripte, keine von anderen Anbietern.</li>
-</ul>
-<p>Wenn du das nicht möchtest, gibt es Alternativen: eine Browser-Erweiterung für Nostr (zum Beispiel Alby oder nos2x) oder eine Signier-App auf dem Handy (zum Beispiel Amber). Dann bleibt dein Schlüssel dort, und du meldest dich über <em>Andere Arten, dich anzumelden</em> an. Wer Nostr schon verwendet, meldet sich mit der eigenen Identität an.</p>
-</section>
 
 <section class="section" aria-labelledby="regeln">
 <h2 id="regeln">Gut zu wissen</h2>

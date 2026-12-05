@@ -2,8 +2,8 @@
    (/scuttlesaurus.js), on top of /scuttlesaurus.css and style.css.
    Keeps the site palette, 44 px targets and visible focus. */
 
-ss-feed, ss-comments, ss-members, ss-compose, ss-join, ss-signup, ss-login { display: block; }
-ss-moderation[hidden], ss-join[hidden], ss-signup[hidden] { display: none; }
+ss-feed, ss-comments, ss-members, ss-compose, ss-join, ss-login { display: block; }
+ss-moderation[hidden], ss-join[hidden] { display: none; }
 
 .ss-button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -58,7 +58,7 @@ ss-moderation:not([hidden]) { border-top: 2px solid var(--line); }
   .ss-button { border-color: ButtonText; }
 }
 @media print {
-  ss-compose, ss-join, ss-signup, ss-login, ss-moderation, .signup-section, .ss-comment-footer { display: none !important; }
+  ss-compose, ss-join, ss-login, ss-moderation, .signup-section, .ss-comment-footer { display: none !important; }
 }
 
 /* Who has posted (ss-query on the discussion page) */
@@ -72,19 +72,17 @@ ss-moderation:not([hidden]) { border-top: 2px solid var(--line); }
 .header-login .ss-viewer { min-height: 44px; }
 .header-login [hidden] { display: none; }
 
-/* The discussion page's sign-up section only while it is needed: for
-   anonymous visitors, and for signed-in visitors until they are admitted
-   (then it shows the pending status). */
+/* The discussion page's hint and join status: the hint for anonymous
+   visitors, the join form or pending status for signed-in visitors until they
+   are admitted. Signing up happens in the header's dialog. */
+html[data-ss-viewer]:not([data-ss-viewer="anonymous"]) .signin-hint { display: none; }
 html[data-ss-viewer="member"] .signup-section,
 html[data-ss-viewer="moderator"] .signup-section,
 html[data-ss-viewer="owner"] .signup-section,
-.signup-section:has(> ss-signup[hidden]) { display: none; }
-/* "Already using Nostr?" only for people who are not signed in. */
-html[data-ss-viewer]:not([data-ss-viewer="anonymous"]) .nostr-question { display: none; }
-.inline-login { display: inline; }
-.inline-login [hidden] { display: none; }
-.signup-section .ss-field { display: grid; gap: 0.25rem; margin-bottom: 0.75rem; max-width: 65ch; font-weight: 700; }
-.signup-section .ss-field .ss-input { font-weight: 400; margin-bottom: 0; }
-.signup-section .ss-field[hidden], ss-signup [data-ss-part][hidden] { display: none; }
-ss-signup .ss-hint { max-width: 65ch; }
-ss-signup .ss-button { margin: 0.25rem 0.5rem 0.25rem 0; }
+.signup-section:has(> ss-join[hidden]) { display: none; }
+
+/* The sign-up in the sign-in dialog */
+.ss-dialog .ss-field { display: grid; gap: 0.25rem; margin-bottom: 0.5rem; font-weight: 700; }
+.ss-dialog .ss-field .ss-input { font-weight: 400; margin-bottom: 0; }
+.ss-dialog .ss-dialog-nostr { margin: 0.75rem 0; }
+.ss-dialog .ss-dialog-nostr .ss-button { margin-left: 0.25rem; }
