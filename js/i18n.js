@@ -72,6 +72,21 @@ const T = {
     "Node unreachable": "Server nicht erreichbar",
     "Nothing yet": "Noch nichts",
     "bunker://… or name@domain": "bunker://… oder name@domain",
+    "Continue as ": "Weiter als ",
+    "Your key is kept in this browser.": "Dein Schlüssel ist in diesem Browser gespeichert.",
+    "Continue": "Weiter",
+    "Other ways to sign in": "Andere Arten, dich anzumelden",
+    "Forget this key": "Diesen Schlüssel vergessen",
+    "The key will be deleted from this browser. Unless you saved it elsewhere, this identity is lost: nobody can sign in with it again, not even the site's moderators.": "Der Schlüssel wird aus diesem Browser gelöscht. Wenn du ihn nicht anderswo gespeichert hast, ist diese Identität verloren: Niemand kann sich mehr damit anmelden, auch die Moderation nicht.",
+    "Delete the key": "Schlüssel löschen",
+    "Keep it": "Behalten",
+    "A new key replaces the one kept in this browser.": "Ein neuer Schlüssel ersetzt den, der in diesem Browser gespeichert ist.",
+    "No key is kept in this browser": "In diesem Browser ist kein Schlüssel gespeichert",
+    "Your name (optional)": "Dein Name (freiwillig)",
+    "A key is created for you and kept in this browser: you stay signed in on this device until you sign out.": "Dein Browser erhält einen Schlüssel und speichert ihn: Du bleibst auf diesem Gerät angemeldet, bis du dich abmeldest.",
+    "Sign up": "Eintragen",
+    "Sign in again": "Wieder anmelden",
+    "The message is longer than 500 characters.": "Die Nachricht ist länger als 500 Zeichen.",
   },
   fr: {
     "Sign in": "Se connecter",
@@ -140,6 +155,22 @@ const T = {
     "Node unreachable": "Serveur inaccessible",
     "Nothing yet": "Rien pour l’instant",
     "bunker://… or name@domain": "bunker://… ou nom@domaine",
+    "Continue as ": "Continuer en tant que ",
+    "?": " ?",
+    "Your key is kept in this browser.": "Ta clé est enregistrée dans ce navigateur.",
+    "Continue": "Continuer",
+    "Other ways to sign in": "Autres façons de te connecter",
+    "Forget this key": "Oublier cette clé",
+    "The key will be deleted from this browser. Unless you saved it elsewhere, this identity is lost: nobody can sign in with it again, not even the site's moderators.": "La clé sera effacée de ce navigateur. Si tu ne l’as pas enregistrée ailleurs, cette identité est perdue : personne ne pourra plus se connecter avec elle, pas même la modération.",
+    "Delete the key": "Effacer la clé",
+    "Keep it": "La garder",
+    "A new key replaces the one kept in this browser.": "Une nouvelle clé remplace celle enregistrée dans ce navigateur.",
+    "No key is kept in this browser": "Aucune clé n’est enregistrée dans ce navigateur",
+    "Your name (optional)": "Ton nom (facultatif)",
+    "A key is created for you and kept in this browser: you stay signed in on this device until you sign out.": "Ton navigateur reçoit une clé et l’enregistre : ta connexion reste active sur cet appareil jusqu’à ce que tu te déconnectes.",
+    "Sign up": "M’inscrire",
+    "Sign in again": "Me reconnecter",
+    "The message is longer than 500 characters.": "Le message dépasse 500 caractères.",
   },
 };
 
@@ -166,7 +197,7 @@ function walk(root) {
   if (root.nodeType === Node.TEXT_NODE) return translateText(root);
   if (root.nodeType !== Node.ELEMENT_NODE) return;
   // Only what the library renders: its elements and its dialog.
-  const scoped = root.closest?.("[data-ss-state], .ss-dialog, ss-login, ss-compose, ss-comments, ss-join, ss-relays, ss-moderation, ss-members, ss-feed");
+  const scoped = root.closest?.("[data-ss-state], .ss-dialog, ss-login, ss-compose, ss-comments, ss-join, ss-signup, ss-relays, ss-moderation, ss-members, ss-feed");
   if (!scoped && !root.querySelector?.("[data-ss-state], .ss-dialog")) return;
   translateElement(root);
   const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);

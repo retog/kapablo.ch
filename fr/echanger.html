@@ -43,16 +43,24 @@
 <h1 id="h1">S’échanger</h1>
 <p class="lead">Ici, nous échangeons questions, expériences et connaissances sur la technologie pour des personnes aux capacités différentes. Tu utilises la technologie d’une manière qui pourrait aider d’autres personnes ? Ou tu veux raconter ce qui fonctionne pour toi, et ce qui ne fonctionne pas ? Tu es au bon endroit.</p>
 
-<section class="section signin-section" aria-labelledby="connexion">
-<h2 id="connexion">Se connecter</h2>
-<p>Pour lire, aucun compte n’est nécessaire. Pour écrire, connecte-toi avec une identité Nostr. C’est un protocole ouvert : ton identité t’appartient, pas à ce site. Si tu n’en as pas encore, tu peux en créer une ici.</p>
-<ss-login class="community-login"></ss-login>
-</section>
-
-<section class="section join-section" aria-labelledby="acces">
-<h2 id="acces">Obtenir l’accès</h2>
-<p>Une fois l’accès accordé, tu peux écrire directement. Il n’est pas nécessaire d’être membre de l’association. Fais une demande, la modération te donnera accès.</p>
-<ss-join></ss-join>
+<section class="section signup-section" aria-labelledby="participer">
+<h2 id="participer">Participer</h2>
+<p>Pour lire, aucun compte n’est nécessaire. Pour écrire, inscris-toi ici : les deux champs sont facultatifs, la modération te donnera ensuite accès. Il n’est pas nécessaire d’être membre de l’association.</p>
+<p class="nostr-question">Tu utilises déjà Nostr ? <ss-login class="inline-login"><button type="button" class="ss-button link-button" data-ss-part="sign-in">Te connecter avec ton identité Nostr</button></ss-login></p>
+<ss-signup>
+<label class="ss-field">Ton nom (facultatif)
+<input type="text" class="ss-input" data-ss-part="name" maxlength="100" autocomplete="nickname">
+</label>
+<label class="ss-field">Quelques mots pour la modération (facultatif)
+<textarea class="ss-input" data-ss-part="message" maxlength="500" rows="3"></textarea>
+</label>
+<p class="ss-hint" data-ss-part="note">Ton navigateur reçoit une clé grâce à laquelle ta connexion reste active ici jusqu’à ce que tu te déconnectes. Elle n’est enregistrée que dans ce navigateur. <a href="#cle">Ce que cela signifie et quelles sont les alternatives</a></p>
+<button type="button" class="ss-button" data-ss-part="submit">M’inscrire</button>
+<button type="button" class="ss-button" data-ss-part="resume">Me reconnecter</button>
+<button type="button" class="ss-button link-button" data-ss-part="more">Autres façons de te connecter</button>
+<button type="button" class="ss-button" data-ss-part="sign-in">Se connecter pour demander l’accès</button>
+<p class="ss-status" data-ss-part="status" role="status"></p>
+</ss-signup>
 </section>
 
 <section class="section" aria-labelledby="forum">
@@ -95,13 +103,25 @@ SELECT ?url (SAMPLE(?n) AS ?name) (SAMPLE(?pic) AS ?picture) (COUNT(DISTINCT ?c)
 <h2>Modération</h2>
 </ss-moderation>
 
+<section class="section" aria-labelledby="cle">
+<h2 id="cle">Ta clé dans le navigateur</h2>
+<p>Cette page utilise <a href="https://nostr.com">Nostr</a>, un protocole ouvert. Ton identité est une clé, pas un compte chez nous. Quand tu t’inscris ci-dessus, ton navigateur crée cette clé et l’enregistre chez lui. C’est pratique, mais cela a des conséquences :</p>
+<ul>
+<li>La clé se trouve uniquement dans ce navigateur, sur cet appareil. Sur un autre appareil, ta connexion ne fonctionne pas.</li>
+<li>Si tu effaces les données du navigateur pour ce site, la clé disparaît. Ton identité ici est alors perdue, et nous ne pouvons pas la rétablir.</li>
+<li>Te déconnecter n’efface pas la clé. À la prochaine connexion, la page te demande si tu veux continuer avec cette identité. Tu peux aussi y faire oublier la clé, en connaissance de cause.</li>
+<li>Les scripts de ce site peuvent lire la clé. Nous ne chargeons que nos propres scripts, aucun d’autres fournisseurs.</li>
+</ul>
+<p>Si tu ne le souhaites pas, il existe des alternatives : une extension Nostr pour le navigateur (par exemple Alby ou nos2x) ou une application de signature sur ton téléphone (par exemple Amber). Ta clé reste alors là-bas, et tu te connectes via <em>Autres façons de te connecter</em>. Si tu utilises déjà Nostr, connecte-toi avec ta propre identité.</p>
+</section>
+
 <section class="section" aria-labelledby="regles">
 <h2 id="regles">Bon à savoir</h2>
 <ul>
 <li>Les messages sont publics. N’écris rien que tout le monde ne devrait pas lire, en particulier aucune donnée de santé de tiers.</li>
 <li>Nous modérons : les messages sans rapport avec le but de l’association ou qui dénigrent d’autres personnes sont retirés.</li>
 <li>Tu veux devenir membre de l’association, faire un don ou contribuer à nos projets ? Tout est sous <a href="sengager.html">S’engager</a>.</li>
-<li>Cette page utilise <a href="https://nostr.com">Nostr</a> et fonctionne avec <a href="https://github.com/retog/scuttlesaurus">Scuttlesaurus</a>, deux logiciels libres.</li>
+<li>Cette page fonctionne avec <a href="https://github.com/retog/scuttlesaurus">Scuttlesaurus</a>, un logiciel libre pour Nostr.</li>
 </ul>
 </section>
 </div>
