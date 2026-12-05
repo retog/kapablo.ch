@@ -1,6 +1,6 @@
 # Website draft (German and French, static)
 
-Plain HTML plus one CSS file. No build step, no JavaScript, no external requests (no web fonts, CDNs, analytics, embeds, cookies). System font stack.
+Plain HTML and CSS, no build step, no external requests (no web fonts, CDNs, analytics, embeds, cookies). System font stack. Only the community features use JavaScript, served by the site itself.
 
 ## Structure
 ```
@@ -47,9 +47,14 @@ Playwright (Chromium) over all 11 pages at 360 and 1280 px, light and dark: no h
 Light: background #F4F8F7, surface #FFFFFF, text #12201E (15.7 on background), muted text #3F504D (7.9), link/accent #0A5C55 (7.3 on background, 7.9 on surface), white on accent (7.9), banner #F4C95D with #12201E (10.7), borders #5F7F7A (4.1 on background), focus #1D4ED8 (6.3).
 Dark: background #0E1816, surface #15231F, text #E9F2F0 (15.9), muted #B4C6C2 (10.2), link/accent #7ED8CC (10.8), #0E1816 on accent (10.8), borders #6F918B (5.3), focus #9CC2FF (10.0).
 
-## Roadmap note (out of scope now)
-Later versions add a blog and community participation, to be based on Scuttlesaurus (https://github.com/retog/scuttlesaurus, the founder's Deno-based personal Nostr node with long-form articles and comments). The page-per-topic structure and the news slot are meant to migrate easily.
+## Community (Scuttlesaurus)
+The site is served by a [Scuttlesaurus](https://github.com/retog/scuttlesaurus) node (`SITE_DIR`, see its `docs/SITES.md`) on the association's VPS. The node adds:
+- `de/gemeinschaft.html`, `fr/communaute.html`: sign-in, join requests, the community discussion, the member list and (for moderators only) the moderation queue.
+- The news slot on the home pages is `<ss-feed authors="owner">`: notes and articles published by the association's Nostr identity (the node's owner).
+- `/scuttlesaurus.js` and `/scuttlesaurus.css` come from the node; `js/i18n.js` translates the library's English UI text into German and French; `css/community.css` styles it in the site palette.
+- The built-in Nostr client (for the owner and moderators: settings, articles, member management) is at `/app/`.
+Pages without community elements load no script at all.
 
 ## Hosting
 
-This repository is published with GitHub Pages from the `main` branch (root folder). The `CNAME` file sets the custom domain `kapablo.ch`; `.nojekyll` turns off Jekyll processing so the files are served as they are. To publish a change, commit to `main`.
+The VPS keeps a checkout of this repository and the Scuttlesaurus node serves it as its site; Caddy in front of it handles TLS. A commit to `main` is pulled by the VPS every few minutes. (Before the move, the site was published with GitHub Pages; `CNAME` and `.nojekyll` are left over from that.)

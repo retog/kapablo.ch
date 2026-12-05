@@ -1,0 +1,58 @@
+/* Styles for the community elements of the Scuttlesaurus library
+   (/scuttlesaurus.js), on top of /scuttlesaurus.css and style.css.
+   Keeps the site palette, 44 px targets and visible focus. */
+
+ss-feed, ss-comments, ss-members, ss-compose, ss-join, ss-login { display: block; }
+ss-moderation[hidden], ss-join[hidden] { display: none; }
+
+.ss-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.5rem 1.1rem;
+  background: var(--accent); color: var(--on-accent);
+  border: 2px solid var(--accent); border-radius: 0.5rem;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.ss-button:hover { background: var(--accent); text-decoration: underline; text-decoration-thickness: 0.12em; }
+.ss-comment-footer .ss-button,
+.ss-dialog-close,
+[data-ss-part="cancel"],
+[data-ss-part="sign-out"],
+[data-ss-part="more"] { background: transparent; color: var(--accent); }
+
+.ss-input {
+  font: inherit; width: 100%; max-width: 65ch; min-height: 44px;
+  padding: 0.6rem 0.75rem; margin-bottom: 0.75rem;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--line); border-radius: 0.5rem;
+}
+.ss-compose-actions, .ss-comment-footer { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.ss-comment-footer { margin-top: 0.5rem; }
+
+.ss-note {
+  background: var(--surface); border: 2px solid var(--line); border-radius: 1rem;
+  padding: 1rem 1.25rem; margin-bottom: 1rem;
+}
+ss-comments .ss-note { max-width: 65ch; }
+.ss-author { color: var(--ink); }
+.ss-permalink, .ss-time { color: var(--muted); opacity: 1; }
+.ss-hint { color: var(--muted); opacity: 1; }
+.ss-status { color: var(--muted); }
+.ss-error, .ss-warning { color: inherit; font-weight: 700; }
+[data-ss-source="external"] { border-style: dashed; }
+
+ss-members { display: grid; gap: 0.5rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.ss-profile .ss-about { color: var(--muted); opacity: 1; }
+
+.ss-dialog { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+.ss-dialog .ss-input { max-width: none; }
+
+ss-moderation { display: block; }
+ss-moderation:not([hidden]) { border-top: 2px solid var(--line); }
+
+@media (forced-colors: active) {
+  .ss-note, .ss-input, .ss-dialog { border-color: CanvasText; }
+  .ss-button { border-color: ButtonText; }
+}
+@media print {
+  ss-compose, ss-join, ss-login, ss-moderation, .ss-comment-footer { display: none !important; }
+}
