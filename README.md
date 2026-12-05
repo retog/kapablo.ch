@@ -29,7 +29,7 @@ Copy the folder contents to any static host (web root). No server configuration 
 - Status banner: one `<p class="status">` per page, marked with a comment. After the founding assembly edit or delete it (the rest of the copy does not mention the founding).
 - News slot: section `#aktuelles` / `#actualites` on the home pages, currently "no news yet".
 - Image placeholders: see IMAGERY.md.
-- Copy decisions to confirm: formal address (Sie / vous); "Aktivmitgliedschaft" and "Gönnermitgliedschaft" for the two membership types; the German and French texts were written in parallel, not machine-translated.
+- Copy decisions to confirm: informal address (du / tu, decided 2026-12-05, consistent in both languages); "Aktivmitgliedschaft" and "Gönnermitgliedschaft" for the two membership types; the German and French texts were written in parallel, not machine-translated.
 
 ## Accessibility decisions
 - Target WCAG 2.2 AA. Landmarks (header, nav, main, footer), skip link, one h1 per page, h1 to h2 to h3 order, `lang` de-CH / fr-CH on each page (and on cross-language links), hreflang alternates, language switcher on every page pointing to the same page in the other language.
