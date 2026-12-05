@@ -71,6 +71,7 @@ const T = {
     "Close": "Schliessen",
     "Node unreachable": "Server nicht erreichbar",
     "Nothing yet": "Noch nichts",
+    "bunker://… or name@domain": "bunker://… oder name@domain",
   },
   fr: {
     "Sign in": "Se connecter",
@@ -138,6 +139,7 @@ const T = {
     "Close": "Fermer",
     "Node unreachable": "Serveur inaccessible",
     "Nothing yet": "Rien pour l’instant",
+    "bunker://… or name@domain": "bunker://… ou nom@domaine",
   },
 };
 
