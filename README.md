@@ -6,7 +6,7 @@ Plain HTML and CSS, no build step, no external requests (no web fonts, CDNs, ana
 ```
 index.html            bilingual entry page (two links, no redirect)
 css/style.css         the only stylesheet
-de/  index, projekte, verein, mitmachen, kontakt (.html)
+de/  index, projekte, verein, mitreden, mitmachen, kontakt (.html)
 fr/  index, projets, association, participer, contact (.html)
 dokumente/            statuten-de.pdf and statuts-fr.pdf (draft bylaws, copied here by tools/build-pdfs.sh)
 IMAGERY.md            list of image slots
@@ -49,10 +49,14 @@ Dark: background #0E1816, surface #15231F, text #E9F2F0 (15.9), muted #B4C6C2 (1
 
 ## Community (Scuttlesaurus)
 The site is served by a [Scuttlesaurus](https://github.com/retog/scuttlesaurus) node (`SITE_DIR`, see its `docs/SITES.md`) on the association's VPS. The node adds:
-- `de/gemeinschaft.html`, `fr/communaute.html`: sign-in, join requests, the community discussion, the member list and (for moderators only) the moderation queue.
+- `de/mitreden.html`, `fr/echanger.html` (menu: Mitreden / S’échanger): sign-in, join requests, the community discussion, who takes part and (for moderators only) the moderation queue.
 - The news slot on the home pages is `<ss-feed authors="owner">`: notes and articles published by the association's Nostr identity (the node's owner).
 - `/scuttlesaurus.js` and `/scuttlesaurus.css` come from the node; `js/i18n.js` translates the library's English UI text into German and French; `css/community.css` styles it in the site palette.
 - The built-in Nostr client (for the owner and moderators: settings, articles, member management) is at `/app/`.
+- `de/mitmachen.html`, `fr/sengager.html` (menu: Mitmachen / S’engager): association membership, donations, code. Admission to the association: join the community first, then ask the board; meant to use a community role granted by moderators, like community membership.
+- Old addresses (`gemeinschaft.html`, `communaute.html`, `participer.html`) are small redirect pages.
+- "Member" (Mitglied / membre) is reserved for the association; the community speaks of being admitted (freigeschaltet / accès).
+
 Pages without community elements load no script at all.
 
 ## Hosting
