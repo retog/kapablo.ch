@@ -63,9 +63,29 @@
 
 <section class="section" aria-labelledby="qui">
 <h2 id="qui">Qui participe</h2>
-<ss-members>
+<p>Toutes les personnes qui ont déjà écrit ici, avec le nombre de leurs messages.</p>
+<ss-query>
+<script type="application/sparql-query">
+PREFIX nostr: <nostr:ontology:>
+PREFIX tag: <nostr:ontology:tag:>
+SELECT ?url (SAMPLE(?n) AS ?name) (SAMPLE(?pic) AS ?picture) (COUNT(DISTINCT ?c) AS ?posts) (MAX(?d) AS ?last) WHERE {
+  ?c nostr:kind 1111 ; nostr:author ?author ; nostr:date ?d ;
+     tag:A "30000:d77f6d24b3a89cff0058daabf3ab299b9c072842812d13709cdd3b1ab1d912d6:kapablo" .
+  MINUS { ?c nostr:deletedBy ?x }
+  FILTER NOT EXISTS { ?c nostr:removedAt ?r . FILTER NOT EXISTS { ?c nostr:restoredAt ?s . FILTER(?s > ?r) } }
+  OPTIONAL { ?p nostr:author ?author ; nostr:kind 0 . MINUS { ?p nostr:supersededBy ?newer }
+             OPTIONAL { ?p nostr:name ?nm } OPTIONAL { ?p nostr:displayName ?dn } OPTIONAL { ?p nostr:picture ?pic }
+             BIND(COALESCE(?dn, ?nm) AS ?n) }
+  BIND(CONCAT("/app/p/", STRAFTER(STR(?author), "nostr:")) AS ?url)
+} GROUP BY ?url ORDER BY DESC(?last)
+</script>
+<ul class="posters">
+<template>
+<li><a class="ss-author" data-ss-attr-href="url"><img class="ss-avatar" alt="" data-ss-if="picture" data-ss-attr-src="picture"><span class="ss-author-name" data-ss="name"></span><span class="ss-author-name" data-ss-unless="name">Sans nom</span></a> <span class="muted">(<span data-ss="posts"></span>)</span></li>
+</template>
+</ul>
 <template data-ss-empty><p class="muted">Personne pour l’instant.</p></template>
-</ss-members>
+</ss-query>
 </section>
 
 <ss-moderation class="section">

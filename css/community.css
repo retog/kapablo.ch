@@ -56,3 +56,8 @@ ss-moderation:not([hidden]) { border-top: 2px solid var(--line); }
 @media print {
   ss-compose, ss-join, ss-login, ss-moderation, .ss-comment-footer { display: none !important; }
 }
+
+/* Who has posted (ss-query on the discussion page) */
+.posters { list-style: none; padding: 0; display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.posters li { margin: 0; }
+.posters .ss-author { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }

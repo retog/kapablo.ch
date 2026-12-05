@@ -49,7 +49,7 @@ Dark: background #0E1816, surface #15231F, text #E9F2F0 (15.9), muted #B4C6C2 (1
 
 ## Community (Scuttlesaurus)
 The site is served by a [Scuttlesaurus](https://github.com/retog/scuttlesaurus) node (`SITE_DIR`, see its `docs/SITES.md`) on the association's VPS. The node adds:
-- `de/mitreden.html`, `fr/echanger.html` (menu: Mitreden / S’échanger): sign-in, join requests, the community discussion, who takes part and (for moderators only) the moderation queue.
+- `de/mitreden.html`, `fr/echanger.html` (menu: Mitreden / S’échanger): sign-in, join requests, the community discussion, who has posted (an ss-query over the community comments; the member list itself is never shown publicly) and (for moderators only) the moderation queue.
 - The news slot on the home pages is `<ss-feed authors="owner">`: notes and articles published by the association's Nostr identity (the node's owner).
 - `/scuttlesaurus.js` and `/scuttlesaurus.css` come from the node; `js/i18n.js` translates the library's English UI text into German and French; `css/community.css` styles it in the site palette.
 - The built-in Nostr client (for the owner and moderators: settings, articles, member management) is at `/app/`.
