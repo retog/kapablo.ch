@@ -61,3 +61,17 @@ ss-moderation:not([hidden]) { border-top: 2px solid var(--line); }
 .posters { list-style: none; padding: 0; display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .posters li { margin: 0; }
 .posters .ss-author { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+
+/* Sign-in in the header, top right: the viewer's picture and name once signed in */
+.bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+.header-login { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.header-login .ss-viewer { min-height: 44px; }
+.header-login [hidden] { display: none; }
+
+/* The discussion page's sign-in and join sections only while they are needed:
+   sign-in for anonymous visitors, join until the viewer is admitted. */
+html[data-ss-viewer]:not([data-ss-viewer="anonymous"]) .signin-section { display: none; }
+html[data-ss-viewer="member"] .join-section,
+html[data-ss-viewer="moderator"] .join-section,
+html[data-ss-viewer="owner"] .join-section,
+.join-section:has(> ss-join[hidden]) { display: none; }
