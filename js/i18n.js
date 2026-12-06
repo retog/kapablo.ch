@@ -73,6 +73,15 @@ const T = {
     "Nothing yet": "Noch nichts",
     "bunker://… or name@domain": "bunker://… oder name@domain",
     "Sign in / Sign up": "Anmelden/Registrieren",
+    "Your picture (optional)": "Dein Bild (freiwillig)",
+    "About you (optional)": "Über dich (freiwillig)",
+    "Your website (optional)": "Deine Website (freiwillig)",
+    "Not a picture.": "Das ist kein Bild.",
+    "The picture is too large.": "Das Bild ist zu gross.",
+    "This browser cannot resize pictures.": "Dieser Browser kann Bilder nicht verkleinern.",
+    "Write a message first.": "Schreib zuerst eine Nachricht.",
+    "Sent. Only the recipients can read it.": "Gesendet. Nur der Vorstand kann die Nachricht lesen.",
+    "Your Nostr extension cannot encrypt messages (NIP-44)": "Deine Nostr-Erweiterung kann keine Nachrichten verschlüsseln (NIP-44)",
     "Already using Nostr?": "Du verwendest bereits Nostr?",
     "Sign in with Nostr": "Mit Nostr anmelden",
     "What this means, and other ways": "Was das bedeutet und welche Alternativen es gibt",
@@ -160,6 +169,15 @@ const T = {
     "Nothing yet": "Rien pour l’instant",
     "bunker://… or name@domain": "bunker://… ou nom@domaine",
     "Sign in / Sign up": "Connexion/Inscription",
+    "Your picture (optional)": "Ton image (facultatif)",
+    "About you (optional)": "À propos de toi (facultatif)",
+    "Your website (optional)": "Ton site web (facultatif)",
+    "Not a picture.": "Ce n’est pas une image.",
+    "The picture is too large.": "L’image est trop grande.",
+    "This browser cannot resize pictures.": "Ce navigateur ne peut pas réduire les images.",
+    "Write a message first.": "Écris d’abord un message.",
+    "Sent. Only the recipients can read it.": "Envoyé. Seul le comité peut lire le message.",
+    "Your Nostr extension cannot encrypt messages (NIP-44)": "Ton extension Nostr ne peut pas chiffrer de messages (NIP-44)",
     "Already using Nostr?": "Tu utilises déjà Nostr ?",
     "Sign in with Nostr": "Se connecter avec Nostr",
     "What this means, and other ways": "Ce que cela signifie et quelles sont les alternatives",
@@ -205,7 +223,7 @@ function walk(root) {
   if (root.nodeType === Node.TEXT_NODE) return translateText(root);
   if (root.nodeType !== Node.ELEMENT_NODE) return;
   // Only what the library renders: its elements and its dialog.
-  const scoped = root.closest?.("[data-ss-state], .ss-dialog, ss-login, ss-compose, ss-comments, ss-join, ss-relays, ss-moderation, ss-members, ss-feed");
+  const scoped = root.closest?.("[data-ss-state], .ss-dialog, ss-login, ss-compose, ss-comments, ss-join, ss-message, ss-relays, ss-moderation, ss-members, ss-feed");
   if (!scoped && !root.querySelector?.("[data-ss-state], .ss-dialog")) return;
   translateElement(root);
   const it = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);

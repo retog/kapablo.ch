@@ -2,8 +2,8 @@
    (/scuttlesaurus.js), on top of /scuttlesaurus.css and style.css.
    Keeps the site palette, 44 px targets and visible focus. */
 
-ss-feed, ss-comments, ss-members, ss-compose, ss-join, ss-login { display: block; }
-ss-moderation[hidden], ss-join[hidden] { display: none; }
+ss-feed, ss-comments, ss-members, ss-compose, ss-join, ss-login, ss-message { display: block; }
+ss-moderation[hidden], ss-join[hidden], ss-message[hidden] { display: none; }
 
 .ss-button {
   display: inline-flex; align-items: center; justify-content: center;
@@ -86,3 +86,9 @@ html[data-ss-viewer="owner"] .signup-section,
 .ss-dialog .ss-field .ss-input { font-weight: 400; margin-bottom: 0; }
 .ss-dialog .ss-dialog-nostr { margin: 0.75rem 0; }
 .ss-dialog .ss-dialog-nostr .ss-button { margin-left: 0.25rem; }
+
+/* The membership application (ss-message) and the sign-up's picture */
+.membership-form .ss-field { display: grid; gap: 0.25rem; margin-bottom: 0.75rem; max-width: 65ch; font-weight: 700; }
+.membership-form .ss-field .ss-input { font-weight: 400; margin-bottom: 0; }
+.ss-dialog .ss-picture-preview { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
+.ss-dialog input[type=file].ss-input { min-height: 44px; }
