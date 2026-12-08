@@ -74,7 +74,7 @@ PREFIX nostr: <nostr:ontology:>
 PREFIX tag: <nostr:ontology:tag:>
 SELECT ?url (SAMPLE(?n) AS ?name) (SAMPLE(?pic) AS ?picture) (COUNT(DISTINCT ?c) AS ?posts) (MAX(?d) AS ?last) WHERE {
   ?c nostr:kind 1111 ; nostr:author ?author ; nostr:date ?d ;
-     tag:A "30000:d77f6d24b3a89cff0058daabf3ab299b9c072842812d13709cdd3b1ab1d912d6:kapablo" .
+     nostr:rootAddress {{community}} .
   MINUS { ?c nostr:deletedBy ?x }
   FILTER NOT EXISTS { ?c nostr:removedAt ?r . FILTER NOT EXISTS { ?c nostr:restoredAt ?s . FILTER(?s > ?r) } }
   OPTIONAL { ?p nostr:author ?author ; nostr:kind 0 . MINUS { ?p nostr:supersededBy ?newer }
