@@ -92,3 +92,12 @@ html[data-ss-viewer="owner"] .signup-section,
 .membership-form .ss-field .ss-input { font-weight: 400; margin-bottom: 0; }
 .ss-dialog .ss-picture-preview { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
 .ss-dialog input[type=file].ss-input { min-height: 44px; }
+
+/* Account page and the header link to it */
+.account-link { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
+.account-link:hover .ss-author-name { text-decoration: underline; }
+html[data-ss-viewer="anonymous"] .account-signed-in,
+html:not([data-ss-viewer]) .account-signed-in { display: none; }
+.warning { border: 2px solid var(--on-hl); background: var(--hl); color: var(--on-hl); border-radius: 0.5rem; padding: 1rem 1.25rem; max-width: 65ch; margin-bottom: 1.1rem; }
+.warning a { color: inherit; }
+.warning > :last-child { margin-bottom: 0; }

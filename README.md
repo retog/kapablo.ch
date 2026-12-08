@@ -57,6 +57,8 @@ The site is served by a [Scuttlesaurus](https://github.com/retog/scuttlesaurus) 
 - Old addresses (`gemeinschaft.html`, `communaute.html`, `participer.html`) are small redirect pages.
 - "Member" (Mitglied / membre) is reserved for the association; the community speaks of being admitted (freigeschaltet / accès).
 
+- `de/konto.html`, `fr/compte.html` (reached through the signed-in name in the header): edit the profile and back up or transfer a key kept in the browser, with warnings. Both lead into the built-in web client (`/app/p/<npub>` for "Edit profile", `/app/settings` for "Reveal secret key"), which is English-only.
+
 Pages without community elements load no script at all.
 
 ## Hosting

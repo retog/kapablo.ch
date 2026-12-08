@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Konto – Kapablo</title>
+<meta name="description" content="Profil bearbeiten und den geheimen Schlüssel sichern.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="de-CH" href="https://kapablo.ch/de/konto.html">
+<link rel="alternate" hreflang="fr-CH" href="https://kapablo.ch/fr/compte.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5c55'/%3E%3Crect x='8' y='9' width='16' height='14' rx='2' fill='%23f4c95d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="/scuttlesaurus.css">
+<link rel="stylesheet" href="../css/community.css">
+<script type="module" src="/scuttlesaurus.js"></script>
+<script type="module" src="../js/i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+<div class="wrap">
+<div class="bar">
+<a class="wordmark" href="index.html">Kapablo</a>
+<div class="bar-end">
+<nav class="lang" aria-label="Sprache"><a href="../fr/compte.html" lang="fr-CH" hreflang="fr-CH">Français</a></nav>
+<ss-login class="header-login" key-help="schluessel.html"><button type="button" class="ss-button" data-ss-part="sign-in">Anmelden/Registrieren</button><span data-ss-part="viewer"><a class="ss-viewer account-link" href="konto.html" title="Mein Konto"><img class="ss-avatar" alt="" data-ss-if="picture" data-ss-attr-src="picture"><span class="ss-author-name" data-ss="display-name"></span></a></span><button type="button" class="ss-button" data-ss-part="sign-out">Abmelden</button></ss-login>
+</div>
+</div>
+<nav class="nav" aria-label="Hauptmenü">
+<ul>
+<li><a href="index.html">Start</a></li>
+<li><a href="projekte.html">Projekte</a></li>
+<li><a href="verein.html">Verein</a></li>
+<li><a href="mitreden.html">Mitreden</a></li>
+<li><a href="mitmachen.html">Mitmachen</a></li>
+<li><a href="kontakt.html">Kontakt</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+<h1 id="h1">Mein Konto</h1>
+<p class="lead signin-hint">Du bist nicht angemeldet. Melde dich oben rechts an, um dein Profil zu bearbeiten.</p>
+<div class="account-signed-in">
+<ss-profile pubkey="viewer"></ss-profile>
+
+<section class="section" aria-labelledby="profil">
+<h2 id="profil">Profil bearbeiten</h2>
+<p>Name, Bild, ein paar Worte über dich und deine Website. Dein Profil ist öffentlich: Alle können es lesen, auch auf anderen Nostr-Servern. Schreib nichts hinein, was nicht alle wissen sollen.</p>
+<ss-profile pubkey="viewer"><template><p><a class="btn" data-ss-attr-href="url">Profil bearbeiten</a></p></template></ss-profile>
+<p class="muted">Du kommst auf deine Profilseite. Dort steht der Knopf «Edit profile». Diese Seiten sind zurzeit nur auf Englisch.</p>
+</section>
+
+<section class="section" aria-labelledby="schluessel">
+<h2 id="schluessel">Geheimen Schlüssel sichern oder übertragen</h2>
+<p>Wenn du dich hier registriert hast, liegt dein Schlüssel nur in diesem Browser. Du kannst ihn anzeigen lassen, um ihn zu sichern oder in eine andere Nostr-App zu übertragen, zum Beispiel in eine Browser-Erweiterung oder in Amber.</p>
+<div class="warning" role="note">
+<p><strong>Wer deinen geheimen Schlüssel kennt, kann in deinem Namen schreiben, und das lässt sich nicht rückgängig machen.</strong></p>
+<ul>
+<li>Zeig ihn nur an, wenn niemand auf deinen Bildschirm schaut.</li>
+<li>Speichere ihn nur an einem sicheren Ort, am besten in einem Passwort-Manager. Schick ihn nicht per E-Mail oder Chat, auch nicht an dich selbst.</li>
+<li>Gib ihn nur in Apps ein, denen du vertraust. Kapablo fragt dich nie nach deinem Schlüssel.</li>
+<li>Ohne gesicherten Schlüssel ist dein Konto verloren, wenn du die Browserdaten löschst.</li>
+</ul>
+</div>
+<p><a class="btn alt" href="/app/settings">Zum Schlüssel</a></p>
+<p class="muted">Auf der Einstellungsseite findest du ihn unter «Identity» mit «Reveal secret key». Den Knopf gibt es nur, wenn der Schlüssel in diesem Browser liegt. Meldest du dich mit einer Browser-Erweiterung oder einer Signier-App an, bleibt der Schlüssel dort, und diese Website kann ihn nicht anzeigen. Mehr dazu: <a href="schluessel.html">Dein Schlüssel im Browser</a>.</p>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Kapablo, Biel/Bienne, Schweiz</p>
+<ul>
+<li><a href="kontakt.html">Kontakt und Impressum</a></li>
+<li><a href="../fr/compte.html" lang="fr-CH" hreflang="fr-CH">Français</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>

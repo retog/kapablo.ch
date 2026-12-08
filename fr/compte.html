@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte – Kapablo</title>
+<meta name="description" content="Modifier ton profil et sauvegarder ta clé secrète.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="de-CH" href="https://kapablo.ch/de/konto.html">
+<link rel="alternate" hreflang="fr-CH" href="https://kapablo.ch/fr/compte.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a5c55'/%3E%3Crect x='8' y='9' width='16' height='14' rx='2' fill='%23f4c95d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="/scuttlesaurus.css">
+<link rel="stylesheet" href="../css/community.css">
+<script type="module" src="/scuttlesaurus.js"></script>
+<script type="module" src="../js/i18n.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+<div class="wrap">
+<div class="bar">
+<a class="wordmark" href="index.html">Kapablo</a>
+<div class="bar-end">
+<nav class="lang" aria-label="Langue"><a href="../de/konto.html" lang="de-CH" hreflang="de-CH">Deutsch</a></nav>
+<ss-login class="header-login" key-help="cle.html"><button type="button" class="ss-button" data-ss-part="sign-in">Connexion/Inscription</button><span data-ss-part="viewer"><a class="ss-viewer account-link" href="compte.html" title="Mon compte"><img class="ss-avatar" alt="" data-ss-if="picture" data-ss-attr-src="picture"><span class="ss-author-name" data-ss="display-name"></span></a></span><button type="button" class="ss-button" data-ss-part="sign-out">Se déconnecter</button></ss-login>
+</div>
+</div>
+<nav class="nav" aria-label="Menu principal">
+<ul>
+<li><a href="index.html">Accueil</a></li>
+<li><a href="projets.html">Projets</a></li>
+<li><a href="association.html">Association</a></li>
+<li><a href="echanger.html">S’échanger</a></li>
+<li><a href="sengager.html">S’engager</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap">
+<h1 id="h1">Mon compte</h1>
+<p class="lead signin-hint">Tu n’es pas connecté·e. Connecte-toi en haut à droite pour modifier ton profil.</p>
+<div class="account-signed-in">
+<ss-profile pubkey="viewer"></ss-profile>
+
+<section class="section" aria-labelledby="profil">
+<h2 id="profil">Modifier le profil</h2>
+<p>Nom, photo, quelques mots sur toi et ton site web. Ton profil est public : tout le monde peut le lire, aussi sur d’autres serveurs Nostr. N’y écris rien que tout le monde ne devrait pas savoir.</p>
+<ss-profile pubkey="viewer"><template><p><a class="btn" data-ss-attr-href="url">Modifier le profil</a></p></template></ss-profile>
+<p class="muted">Tu arrives sur ta page de profil, où se trouve le bouton « Edit profile ». Ces pages sont pour l’instant en anglais seulement.</p>
+</section>
+
+<section class="section" aria-labelledby="cle">
+<h2 id="cle">Sauvegarder ou transférer ta clé secrète</h2>
+<p>Si tu t’es inscrit·e ici, ta clé se trouve seulement dans ce navigateur. Tu peux l’afficher pour la sauvegarder ou la transférer dans une autre application Nostr, par exemple une extension de navigateur ou Amber.</p>
+<div class="warning" role="note">
+<p><strong>Quiconque connaît ta clé secrète peut écrire en ton nom, et on ne peut pas revenir en arrière.</strong></p>
+<ul>
+<li>Affiche-la seulement quand personne ne regarde ton écran.</li>
+<li>Conserve-la uniquement en lieu sûr, idéalement dans un gestionnaire de mots de passe. Ne l’envoie ni par courriel ni par messagerie, même pas à toi-même.</li>
+<li>Saisis-la seulement dans des applications de confiance. Kapablo ne te demandera jamais ta clé.</li>
+<li>Sans clé sauvegardée, ton compte est perdu si tu effaces les données du navigateur.</li>
+</ul>
+</div>
+<p><a class="btn alt" href="/app/settings">Vers la clé</a></p>
+<p class="muted">Sur la page des réglages, tu la trouves sous « Identity », avec « Reveal secret key ». Ce bouton n’existe que si la clé se trouve dans ce navigateur. Si tu te connectes avec une extension ou une application de signature, la clé reste chez elle et ce site ne peut pas l’afficher. En savoir plus : <a href="cle.html">Ta clé dans le navigateur</a>.</p>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Kapablo, Biel/Bienne, Suisse</p>
+<ul>
+<li><a href="contact.html">Contact et mentions légales</a></li>
+<li><a href="../de/konto.html" lang="de-CH" hreflang="de-CH">Deutsch</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
