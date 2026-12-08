@@ -101,3 +101,15 @@ html:not([data-ss-viewer]) .account-signed-in { display: none; }
 .warning { border: 2px solid var(--on-hl); background: var(--hl); color: var(--on-hl); border-radius: 0.5rem; padding: 1rem 1.25rem; max-width: 65ch; margin-bottom: 1.1rem; }
 .warning a { color: inherit; }
 .warning > :last-child { margin-bottom: 0; }
+
+/* The form for a new post is a panel of its own, clearly apart from the
+   posts below it: tinted background, its own heading, space after it. */
+.compose-panel {
+  background: var(--accent-soft); border: 2px solid var(--accent); border-radius: 1rem;
+  padding: 1rem 1.25rem; margin-bottom: 2.5rem; max-width: 65ch;
+}
+.compose-panel h3 { margin-bottom: 0.5rem; }
+.compose-panel .ss-input { max-width: none; background: var(--surface); }
+.compose-panel .ss-compose-actions { margin-top: 0.25rem; }
+.compose-panel .ss-status:empty { display: none; }
+.list-heading { margin-bottom: 1rem; }

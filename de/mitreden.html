@@ -54,7 +54,11 @@
 
 <section class="section" aria-labelledby="forum">
 <h2 id="forum">Beiträge</h2>
+<div class="compose-panel">
+<h3>Neuer Beitrag</h3>
 <ss-compose root="community" placeholder="Was möchtest du teilen oder fragen?"></ss-compose>
+</div>
+<h3 class="list-heading">Bisherige Beiträge</h3>
 <ss-comments root="community" live>
 <template data-ss-empty><div class="empty"><p>Noch keine Beiträge. Schreib den ersten.</p></div></template>
 <template data-ss-error><div class="empty"><p>Die Beiträge konnten nicht geladen werden. Bitte versuch es später nochmals.</p></div></template>

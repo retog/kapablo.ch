@@ -54,7 +54,11 @@
 
 <section class="section" aria-labelledby="forum">
 <h2 id="forum">Messages</h2>
+<div class="compose-panel">
+<h3>Nouveau message</h3>
 <ss-compose root="community" placeholder="Que souhaites-tu partager ou demander ?"></ss-compose>
+</div>
+<h3 class="list-heading">Messages publiés</h3>
 <ss-comments root="community" live>
 <template data-ss-empty><div class="empty"><p>Pas encore de messages. Écris le premier.</p></div></template>
 <template data-ss-error><div class="empty"><p>Les messages n’ont pas pu être chargés. Réessaie plus tard.</p></div></template>
