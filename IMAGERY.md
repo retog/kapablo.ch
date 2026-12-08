@@ -1,5 +1,19 @@
 # Image slots
 
+## State (December 2026)
+
+Rule: no photorealistic AI-generated people (they would need an AI disclosure when someone asks who they are). Illustrations are abstract or loosely sketched; Retinue and Dasher are shown concretely, by real screenshots.
+
+| Slot | File | Kind |
+|---|---|---|
+| home-hero | `img/hero.webp` | abstract illustration, AI-generated (ComfyUI), decorative |
+| home-card-retinue, projects-retinue | `img/retinue.webp` | real screenshot of the Retinue dashboard with a made-up demo thread |
+| home-card-dasher | `img/dasher-abstrakt.webp` | abstract placeholder, AI-generated; to be replaced by a real Dasher screenshot |
+| projects-dasher | (placeholder) | waits for a real Dasher screenshot |
+| discussion pages | `img/gemeinschaft.webp` | ink-and-watercolour sketch, AI-generated, decorative |
+
+## Original plan
+
 All images are currently placeholders (CSS blocks or inline SVG, `aria-hidden`). Each slot is marked in the HTML with `<!-- IMAGE SLOT <id> -->`. When a real image replaces a placeholder, give it meaningful alt text (suggestions below), keep `width`/`height` attributes to avoid layout shift, serve it from a local `img/` folder, and supply a dark-mode-safe version (no transparent text on light background). No external image hosts.
 
 | Slot id | Page (de and fr) | Position | Intended content | Size / aspect | Alt text |

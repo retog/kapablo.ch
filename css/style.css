@@ -3,7 +3,7 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #f4f8f7;
+  --bg: #fbf7f0;
   --surface: #ffffff;
   --ink: #12201e;
   --muted: #3f504d;
@@ -12,6 +12,7 @@
   --accent-soft: #dcefec;
   --line: #5f7f7a;
   --hl: #f4c95d;
+  --warm: #e07a5f; /* decorative only, never for text */
   --on-hl: #12201e;
   --focus: #1d4ed8;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
@@ -122,7 +123,7 @@ main { padding-block: 1.5rem 3rem; }
 
 /* Hero */
 .hero { display: grid; gap: 2rem; padding-block: 2rem 2.5rem; align-items: center; }
-.hero .art { width: 100%; height: auto; display: block; }
+.hero .art { width: 100%; height: auto; display: block; border-radius: 1rem; }
 .art .b1 { fill: var(--accent); }
 .art .b2 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
 .art .b3 { fill: var(--hl); }
@@ -133,6 +134,8 @@ main { padding-block: 1.5rem 3rem; }
 /* Three things */
 .three { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .three li { margin: 0; max-width: none; border-top: 8px solid var(--accent); padding-top: 1rem; }
+.three li:nth-child(2) { border-top-color: var(--hl); }
+.three li:nth-child(3) { border-top-color: var(--warm); }
 
 /* Cards */
 .cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
@@ -146,6 +149,11 @@ main { padding-block: 1.5rem 3rem; }
   border: 2px dashed var(--line);
   background: repeating-linear-gradient(135deg, var(--accent-soft) 0 14px, var(--surface) 14px 28px);
 }
+
+/* Pictures: screenshots and illustrations in cards and sections */
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.75rem; margin-bottom: 1rem; }
+.card .shot { border-radius: 0.6rem; }
+.shot.wide { margin-block: 0.5rem 1.5rem; max-width: 40rem; }
 
 /* Buttons and link targets */
 .btn {
@@ -195,7 +203,7 @@ address { font-style: normal; }
 @media print {
   :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #000; --accent: #000; --line: #000; }
   body { font-size: 12pt; line-height: 1.5; color: #000; background: #fff; }
-  .skip, .nav, .lang, .hero .art, .ph, .actions, .choose { display: none !important; }
+  .skip, .nav, .lang, .hero .art, .ph, .shot, .actions, .choose { display: none !important; }
   .status { background: none; color: #000; border: 2px solid #000; }
   .site-header, .site-footer { background: none; }
   .card { break-inside: avoid; border-color: #000; }
