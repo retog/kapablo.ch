@@ -79,7 +79,7 @@ SELECT ?url (SAMPLE(?n) AS ?name) (SAMPLE(?pic) AS ?picture) (COUNT(DISTINCT ?c)
   MINUS { ?c nostr:deletedBy ?x }
   FILTER NOT EXISTS { ?c nostr:removedAt ?r . FILTER NOT EXISTS { ?c nostr:restoredAt ?s . FILTER(?s > ?r) } }
   OPTIONAL { ?p nostr:author ?author ; nostr:kind 0 . MINUS { ?p nostr:supersededBy ?newer }
-             OPTIONAL { ?p nostr:name ?nm } OPTIONAL { ?p nostr:displayName ?dn } OPTIONAL { ?p nostr:picture ?pic }
+             OPTIONAL { ?p nostr:name ?nm FILTER(STRLEN(STR(?nm)) > 0) } OPTIONAL { ?p nostr:displayName ?dn FILTER(STRLEN(STR(?dn)) > 0) } OPTIONAL { ?p nostr:picture ?pic }
              BIND(COALESCE(?dn, ?nm) AS ?n) }
   BIND(CONCAT("/app/p/", STRAFTER(STR(?author), "nostr:")) AS ?url)
 } GROUP BY ?url ORDER BY DESC(?last)
