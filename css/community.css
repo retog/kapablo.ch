@@ -22,6 +22,17 @@ ss-moderation[hidden], ss-join[hidden], ss-message[hidden] { display: none; }
 .ss-dialog-forget,
 .ss-forget-confirm .ss-button + .ss-button,
 .link-button { background: transparent; color: var(--accent); }
+/* Outline buttons keep their text colour on hover: a light accent tint
+   instead of the solid accent of the filled buttons, which hid the text. */
+:is(.ss-comment-footer .ss-button,
+.ss-dialog-close,
+[data-ss-part="cancel"],
+[data-ss-part="sign-out"],
+[data-ss-part="more"],
+.ss-dialog-more,
+.ss-dialog-forget,
+.ss-forget-confirm .ss-button + .ss-button,
+.link-button):hover { background: var(--accent-soft); color: var(--accent); }
 
 .ss-input {
   font: inherit; width: 100%; max-width: 65ch; min-height: 44px;
