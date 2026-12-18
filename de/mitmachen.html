@@ -60,13 +60,16 @@
 <h3 id="aufnahme">So wirst du Mitglied</h3>
 <p>Schreib dem Vorstand hier ein paar Worte: wer du bist und warum du Mitglied werden möchtest. Die Nachricht geht verschlüsselt und privat an den Vorstand, nur er kann sie lesen. Dafür meldest du dich oben an oder registrierst dich. Der Vorstand entscheidet über die Aufnahme und meldet sich bei dir.</p>
 <ss-message class="membership-form" to="npub1nwdyc50d0rhllusnhtkfr68jfmqwuuueh83hqkfgeckculffd3kqzx3d83" subject="Aufnahmegesuch Kapablo">
+<form>
 <label class="ss-field">Dein Aufnahmegesuch
-<textarea class="ss-input" data-ss-part="message" rows="5" maxlength="4000" required></textarea>
+<textarea class="ss-input" name="message" rows="5" maxlength="4000" required></textarea>
 </label>
 <label class="ss-field">Wie erreichen wir dich, zum Beispiel E-Mail (freiwillig)
-<input type="email" class="ss-input" data-ss-part="contact" autocomplete="email">
+<input type="email" class="ss-input" name="contact" autocomplete="email">
 </label>
-<button type="button" class="ss-button" data-ss-part="submit">Privat an den Vorstand senden</button>
+<button type="submit" class="ss-button">Privat an den Vorstand senden</button>
+</form>
+<button type="button" class="ss-button" data-ss-part="sign-in" hidden>Anmelden, um zu senden</button>
 <p class="ss-status" data-ss-part="status" role="status"></p>
 </ss-message>
 <p class="muted">Lieber per E-Mail? Schreib uns an <a href="mailto:kontakt@kapablo.ch?subject=Aufnahmegesuch">kontakt@kapablo.ch</a>.</p>

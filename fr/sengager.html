@@ -60,13 +60,16 @@
 <h3 id="admission">Comment devenir membre</h3>
 <p>Écris ici quelques mots au comité : qui tu es et pourquoi tu souhaites devenir membre. Le message est chiffré et privé, seul le comité peut le lire. Pour l’envoyer, connecte-toi ou inscris-toi en haut de la page. Le comité décide de l’admission et te répond.</p>
 <ss-message class="membership-form" to="npub1nwdyc50d0rhllusnhtkfr68jfmqwuuueh83hqkfgeckculffd3kqzx3d83" subject="Demande d’admission Kapablo">
+<form>
 <label class="ss-field">Ta demande d’admission
-<textarea class="ss-input" data-ss-part="message" rows="5" maxlength="4000" required></textarea>
+<textarea class="ss-input" name="message" rows="5" maxlength="4000" required></textarea>
 </label>
 <label class="ss-field">Comment te joindre, par exemple par courriel (facultatif)
-<input type="email" class="ss-input" data-ss-part="contact" autocomplete="email">
+<input type="email" class="ss-input" name="contact" autocomplete="email">
 </label>
-<button type="button" class="ss-button" data-ss-part="submit">Envoyer en privé au comité</button>
+<button type="submit" class="ss-button">Envoyer en privé au comité</button>
+</form>
+<button type="button" class="ss-button" data-ss-part="sign-in" hidden>Se connecter pour envoyer</button>
 <p class="ss-status" data-ss-part="status" role="status"></p>
 </ss-message>
 <p class="muted">Tu préfères le courriel ? Écris-nous à <a href="mailto:kontakt@kapablo.ch?subject=Demande%20d%E2%80%99admission">kontakt@kapablo.ch</a>.</p>
